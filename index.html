@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Дистанционная работа • Группа 302 • much / many / few / a few / little / a little</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --yellow:#FFD500;
+    --navy:#10194E;
+    --purple:#B983FF;
+    --purple-dark:#7B2FF7;
+    --white:#FFFFFF;
+    --green:#22C55E;
+    --red:#EF4444;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:'Manrope',sans-serif;
+    background:var(--yellow);
+    color:var(--navy);
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.brand{font-family:'Unbounded',sans-serif;}
+
+  /* ---------- TOP BAR ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    background:var(--white);
+    border-bottom:4px solid var(--navy);
+    display:flex;align-items:center;justify-content:space-between;
+    padding:12px 28px;flex-wrap:wrap;gap:10px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;}
+  .brand .dot{width:16px;height:16px;border-radius:50%;background:var(--navy);display:inline-block;}
+  .lvl{
+    background:var(--white);border:3px solid var(--navy);border-radius:999px;
+    padding:2px 14px;font-weight:800;color:var(--purple-dark);font-size:14px;
+  }
+  .steps{display:flex;gap:16px;font-size:13px;font-weight:700;color:#5b639c;flex-wrap:wrap;}
+  .steps span{display:flex;align-items:center;gap:6px;}
+  .steps .num{
+    width:22px;height:22px;border-radius:50%;border:2px solid #b9c0e8;
+    display:inline-flex;align-items:center;justify-content:center;font-size:11px;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    text-align:center;
+    padding:60px 20px 40px;
+    position:relative;
+  }
+  .pill{
+    display:inline-block;
+    background:var(--white);border:4px solid var(--navy);border-radius:999px;
+    box-shadow:6px 6px 0 var(--navy);
+    padding:10px 26px;font-weight:800;letter-spacing:2px;font-size:13px;
+    margin-bottom:30px;text-transform:uppercase;
+  }
+  .hero h1{
+    font-size:clamp(28px,5.4vw,64px);
+    line-height:1.12;
+    font-weight:800;
+    max-width:1000px;margin:0 auto;
+  }
+  .hero h1 em{font-style:normal;color:var(--purple-dark);}
+  .hero .subtitle{
+    max-width:640px;margin:26px auto 0;font-size:17px;line-height:1.65;font-weight:600;color:#2a3170;
+  }
+  .hero .teacher{
+    margin-top:24px;display:inline-block;
+    background:var(--navy);color:var(--yellow);
+    border-radius:16px;padding:12px 24px;font-weight:800;font-size:15px;
+    box-shadow:6px 6px 0 var(--purple-dark);
+  }
+  .btn-row{display:flex;gap:16px;justify-content:center;margin-top:36px;flex-wrap:wrap;}
+  .btn{
+    font-family:'Unbounded',sans-serif;font-weight:600;font-size:15px;
+    border-radius:999px;padding:18px 38px;cursor:pointer;
+    border:4px solid var(--navy);
+    transition:transform .15s ease, box-shadow .15s ease;
+    text-decoration:none;display:inline-block;
+  }
+  .btn-dark{background:var(--navy);color:#fff;box-shadow:6px 6px 0 var(--purple-dark);}
+  .btn-light{background:#fff;color:var(--navy);box-shadow:6px 6px 0 var(--navy);}
+  .btn:hover{transform:translate(-2px,-2px);}
+  .btn-dark:hover{box-shadow:9px 9px 0 var(--purple-dark);}
+  .btn-light:hover{box-shadow:9px 9px 0 var(--navy);}
+
+  /* cups progress */
+  .cups{display:flex;justify-content:center;gap:10px;margin-top:44px;flex-wrap:wrap;}
+  .cup{
+    width:46px;height:46px;border-radius:0 0 22px 22px;
+    border:4px solid var(--navy);border-top:none;
+    background:transparent;position:relative;transition:background .4s;
+  }
+  .cup::after{
+    content:'';position:absolute;right:-13px;top:8px;
+    width:12px;height:20px;border:4px solid var(--navy);border-left:none;
+    border-radius:0 10px 10px 0;
+  }
+  .cup.full{background:var(--green);}
+  .cups-label{font-weight:800;text-align:center;margin-top:12px;font-size:14px;letter-spacing:1px;}
+
+  /* marquee */
+  .marquee{
+    background:var(--purple);color:var(--navy);
+    border-top:4px solid var(--navy);border-bottom:4px solid var(--navy);
+    overflow:hidden;white-space:nowrap;padding:12px 0;margin-top:50px;
+    font-weight:800;font-size:15px;
+  }
+  .marquee-inner{display:inline-block;animation:scroll 28s linear infinite;}
+  @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:70px 20px;max-width:1000px;margin:0 auto;}
+  .sec-title{
+    display:inline-block;background:var(--navy);color:var(--yellow);
+    border-radius:14px;padding:10px 22px;font-size:14px;letter-spacing:2px;
+    font-weight:800;text-transform:uppercase;margin-bottom:36px;
+    box-shadow:5px 5px 0 var(--purple-dark);
+  }
+  .rule-card{
+    background:#fff;border:4px solid var(--navy);border-radius:26px;
+    box-shadow:8px 8px 0 var(--navy);
+    padding:30px;margin-bottom:28px;
+  }
+  .rule-card h3{font-size:21px;margin-bottom:14px;font-weight:800;}
+  .rule-card h3 .tag{
+    display:inline-block;background:var(--yellow);border:3px solid var(--navy);
+    border-radius:12px;padding:2px 12px;margin-right:8px;font-size:15px;
+  }
+  .rule-card p{font-size:16px;line-height:1.7;font-weight:600;}
+  .rule-card .formula{
+    margin-top:14px;background:#F3F0FF;border:3px dashed var(--purple-dark);
+    border-radius:16px;padding:14px 18px;font-weight:800;font-size:16px;
+  }
+  .rule-card ul{margin:12px 0 0 22px;font-size:15.5px;line-height:1.8;font-weight:600;}
+  .compare{
+    display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;
+  }
+  @media(max-width:640px){.compare{grid-template-columns:1fr;}}
+  .compare div{
+    border-radius:16px;padding:14px;font-size:14.5px;font-weight:700;line-height:1.6;
+  }
+  .pos{background:#E8FBEF;border:3px solid var(--green);}
+  .neg{background:#FDECEC;border:3px solid var(--red);}
+
+  /* ---------- EXERCISES ---------- */
+  .ex{
+    background:#fff;border:4px solid var(--navy);border-radius:26px;
+    box-shadow:8px 8px 0 var(--navy);
+    padding:26px 28px;margin-bottom:22px;
+  }
+  .ex .num{
+    display:inline-block;background:var(--purple);color:#fff;
+    border:3px solid var(--navy);border-radius:999px;
+    width:40px;height:40px;text-align:center;line-height:34px;
+    font-weight:800;font-family:'Unbounded';font-size:15px;margin-right:10px;
+  }
+  .ex .sentence{font-size:17px;font-weight:700;line-height:1.8;display:inline;}
+  .gap{
+    display:inline-block;min-width:130px;border-bottom:4px solid var(--purple-dark);
+    text-align:center;font-weight:800;cursor:pointer;
+    padding:0 8px;color:var(--purple-dark);user-select:none;
+  }
+  .gap.filled{border-bottom-color:var(--navy);color:var(--navy);}
+  .gap.correct{background:#E8FBEF;border-radius:8px;color:#15803D;}
+  .gap.wrong{background:#FDECEC;border-radius:8px;color:#B91C1C;animation:shake .3s;}
+  @keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-5px);}75%{transform:translateX(5px);}}
+  .options{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;}
+  .opt{
+    border:3px solid var(--navy);border-radius:999px;background:#fff;
+    padding:8px 20px;font-weight:800;font-size:15px;cursor:pointer;
+    transition:all .12s;font-family:'Manrope';
+  }
+  .opt:hover{background:var(--yellow);}
+  .opt:disabled{cursor:default;opacity:.45;}
+  .opt.picked-correct{background:var(--green);border-color:var(--green);color:#fff;opacity:1;}
+  .opt.picked-wrong{background:var(--red);border-color:var(--red);color:#fff;opacity:1;}
+  .ex .feedback{margin-top:12px;font-weight:800;font-size:14px;min-height:20px;}
+  .ex .feedback.ok{color:var(--green);}
+  .ex .feedback.no{color:var(--red);}
+
+  /* ---------- NAME FORM / RESULT ---------- */
+  .namecard{
+    background:var(--navy);color:#fff;border-radius:30px;
+    border:4px solid var(--navy);box-shadow:10px 10px 0 var(--purple-dark);
+    padding:44px 34px;text-align:center;
+  }
+  .namecard h2{font-size:clamp(22px,3.5vw,34px);margin-bottom:10px;}
+  .namecard p{font-weight:600;color:#c9cfef;margin-bottom:26px;}
+  .namecard input{
+    font-family:'Unbounded';font-size:18px;font-weight:600;
+    border-radius:999px;border:4px solid var(--yellow);
+    padding:16px 28px;width:min(420px,100%);text-align:center;
+    outline:none;background:#fff;color:var(--navy);
+  }
+  .namecard input::placeholder{color:#9aa1c9;font-family:'Manrope';font-weight:600;}
+  .result{
+    display:none;background:#fff;color:var(--navy);border-radius:24px;
+    padding:36px 28px;margin-top:30px;border:4px solid var(--yellow);
+  }
+  .result .hello{font-family:'Unbounded';font-size:24px;font-weight:800;}
+  .result .score{
+    font-family:'Unbounded';font-size:60px;font-weight:800;color:var(--purple-dark);
+    margin:14px 0 4px;
+  }
+  .result .grade{
+    display:inline-block;background:var(--yellow);border:3px solid var(--navy);
+    border-radius:14px;padding:8px 24px;font-weight:800;font-size:18px;margin-top:12px;
+  }
+  .result .words{margin-top:16px;font-weight:700;font-size:16px;}
+  .stars{font-size:32px;letter-spacing:6px;margin-top:8px;}
+
+  footer{
+    text-align:center;padding:34px 20px;font-weight:800;font-size:14px;
+    border-top:4px solid var(--navy);background:var(--purple);color:var(--navy);
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="brand"><span class="dot"></span> Simple English <span class="lvl">A2</span></div>
+  <div class="steps">
+    <span><span class="num">1</span> much / many</span>
+    <span><span class="num">2</span> few / a few</span>
+    <span><span class="num">3</span> little / a little</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="pill">Дистанционная работа · Группа 302</div>
+  <h1>Much, many, few, a&nbsp;few, little, a&nbsp;little — <em>без зубрёжки</em></h1>
+  <p class="subtitle">Короткие правила-шпаргалки и 25 живых упражнений с мгновенной проверкой.
+  Вся лексика — из нашей профессии: закупка и хранение продуктов и обслуживание посетителей.
+  Отвечай, получай звёзды — и доведи все кружки внизу до зелёного!</p>
+  <div class="teacher">📋 Дистанционная работа для группы 302 · от Марины Владимировны</div>
+  <div class="btn-row">
+    <a href="#rules" class="btn btn-dark">Начать с правил →</a>
+    <a href="#test" class="btn btn-light">Сразу к заданиям</a>
+  </div>
+  <div class="cups" id="cups"></div>
+  <div class="cups-label">ЗАПОЛНЕННЫЕ КРУЖКИ — ТВОЙ ПРОГРЕСС (КАЖДЫЕ ~6 ЗАДАНИЙ)</div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee"><div class="marquee-inner" id="marquee"></div></div>
+
+<!-- RULES -->
+<section id="rules">
+  <div class="sec-title">Правила-шпаргалки</div>
+
+  <div class="rule-card">
+    <h3><span class="tag">Шаг 1</span> MUCH или MANY? Считаем или не считаем?</h3>
+    <p>Простой трюк: спроси себя — <b>могу ли я посчитать это по штукам?</b></p>
+    <div class="formula">Считаем по штукам (столы, бутылки, заказы, гости) → MANY · Не считаем по штукам (молоко, сахар, вода, время, деньги) → MUCH</div>
+    <ul>
+      <li><b>many</b> orders — много заказов (1 заказ, 2 заказа… считаем!)</li>
+      <li><b>many</b> suppliers — много поставщиков</li>
+      <li><b>much</b> coffee — много кофе (кофе не считают по штукам)</li>
+      <li><b>much</b> milk — много молока</li>
+    </ul>
+  </div>
+
+  <div class="rule-card">
+    <h3><span class="tag">Шаг 2</span> FEW или A FEW? Грустно или радостно?</h3>
+    <p>Оба слова идут с тем, что <b>считается по штукам</b>. Разница — в настроении:</p>
+    <div class="compare">
+      <div class="neg">😟 <b>few</b> = почти нет, мало, жалко.<br><i>We have <b>few</b> eggs. — Яиц почти нет. (плохо!)</i></div>
+      <div class="pos">🙂 <b>a few</b> = есть несколько, хватит.<br><i>We have <b>a few</b> eggs. — Есть несколько яиц. (нормально!)</i></div>
+    </div>
+    <ul>
+      <li><b>Few</b> guests today. — Гостей почти нет, зал пустой. 😟</li>
+      <li><b>A few</b> guests are waiting. — Несколько гостей ждут, мы их обслужим. 🙂</li>
+    </ul>
+  </div>
+
+  <div class="rule-card">
+    <h3><span class="tag">Шаг 3</span> LITTLE или A LITTLE? Опять настроение!</h3>
+    <p>Оба идут с тем, что <b>не считается по штукам</b>. Как и выше — разница в настроении:</p>
+    <div class="compare">
+      <div class="neg">😟 <b>little</b> = почти ничего нет.<br><i>There is <b>little</b> milk. — Молока почти нет. (плохо!)</i></div>
+      <div class="pos">🙂 <b>a little</b> = есть немного, хватит.<br><i>There is <b>a little</b> milk. — Молочка ещё немного есть. (нормально!)</i></div>
+    </div>
+    <ul>
+      <li><b>Little</b> time! — Времени почти не осталось! 😟</li>
+      <li><b>A little</b> salt — немного соли для супа 🙂</li>
+    </ul>
+  </div>
+
+  <div class="rule-card">
+    <h3><span class="tag">Шпаргалка</span> Всё на одной карточке</h3>
+    <div class="formula">СЧИТАЕМ: many · few 😟 · a few 🙂 &nbsp;&nbsp;|&nbsp;&nbsp; НЕ СЧИТАЕМ: much · little 😟 · a little 🙂<br>😟 = плохо, жалко &nbsp;·&nbsp; 🙂 = есть, хватит</div>
+    <p style="margin-top:14px;">💡 <b>How many?</b> — спрашиваем про штуки (How many tables?). <b>How much?</b> — спрашиваем про несчитаемое (How much sugar?).</p>
+  </div>
+
+  <div class="btn-row"><a href="#test" class="btn btn-dark">К 25 заданиям →</a></div>
+</section>
+
+<!-- EXERCISES -->
+<section id="test">
+  <div class="sec-title">25 заданий · мгновенная проверка</div>
+  <div id="exercises"></div>
+</section>
+
+<!-- NAME FORM -->
+<section id="finish">
+  <div class="namecard">
+    <h2>Готово? Подпиши работу!</h2>
+    <p>Впиши имя и фамилию — и увидишь свой результат. Ошибки не показываются, только то, что получилось. 💪</p>
+    <input type="text" id="studentName" placeholder="Например: Анна Смирнова" maxlength="60">
+    <div class="btn-row" style="justify-content:center;">
+      <button class="btn btn-dark" style="background:var(--yellow);color:var(--navy);box-shadow:6px 6px 0 var(--purple);" onclick="showResult()">Показать результат ⭐</button>
+    </div>
+    <div class="result" id="resultBox">
+      <div class="hello" id="resHello"></div>
+      <div class="score" id="resScore"></div>
+      <div class="stars" id="resStars"></div>
+      <div><span class="grade" id="resGrade"></span></div>
+      <div class="words" id="resWords"></div>
+    </div>
+  </div>
+</section>
+
+<footer>Дистанционная работа для группы 302 · Simple English A2 · от Марины Владимировны</footer>
+
+<script>
+/* ================= DATA ================= */
+const words = ['many orders','a little salt','few complaints','much coffee','how many tables?','a few bottles','little milk','many suppliers','a little sugar','how much?','a few guests','little time'];
+
+/* [sentenceBefore, answer, sentenceAfter, options] */
+const EX = [
+ ["We don't have ", "much", " flour for baking today.", ["much","many"]],
+ ["The waiter took ", "many", " orders in the evening.", ["much","many"]],
+ ["There are ", "a few", " bottles of water in the fridge.", ["few","a few"]],
+ ["Sorry, we have ", "little", " cheese left for pizza.", ["little","a little"]],
+ ["", "How many", " tables are free now?", ["How much","How many"]],
+ ["The chef adds ", "a little", " salt to the soup.", ["little","a little"]],
+ ["We received ", "few", " complaints this week — good job!", ["few","a few"]],
+ ["", "How much", " sugar do we need for the dessert?", ["How much","How many"]],
+ ["The restaurant works with ", "many", " suppliers of fresh vegetables.", ["much","many"]],
+ ["Give me ", "a little", " time, I'll check the storage.", ["little","a little"]],
+ ["The bartender doesn't make ", "many", " cocktails in the morning.", ["much","many"]],
+ ["There is ", "a little", " milk for the coffee machine.", ["little","a little"]],
+ ["", "Few", " guests came because of the rain.", ["Few","A few"]],
+ ["She spent ", "much", " money on new kitchen equipment.", ["much","many"]],
+ ["We still have ", "a few", " napkins for the tables.", ["few","a few"]],
+ ["The fish was stored without ", "much", " ice. That's a problem!", ["much","many"]],
+ ["There are ", "many", " boxes of apples in the storage room.", ["much","many"]],
+ ["Hurry up! We have ", "little", " time before the lunch service.", ["little","a little"]],
+ ["", "A few", " visitors asked for the dessert menu.", ["Few","A few"]],
+ ["Don't put too ", "much", " pepper in the sauce.", ["much","many"]],
+ ["The supplier brought us ", "a few", " fresh boxes of berries.", ["few","a few"]],
+ ["Unfortunately, we have ", "few", " clean plates right now.", ["few","a few"]],
+ ["Would you like ", "a little", " more tea?", ["little","a little"]],
+ ["", "How many", " kilos of meat did we order?", ["How much","How many"]],
+ ["The waiter greeted every guest with ", "a little", " smile.", ["little","a little"]]
+];
+
+/* ================= RENDER MARQUEE ================= */
+document.getElementById('marquee').innerHTML = (words.join(' ★ ')+' ★ ').repeat(3);
+
+/* ================= RENDER CUPS ================= */
+const cupsEl = document.getElementById('cups');
+for(let i=0;i<4;i++){const c=document.createElement('div');c.className='cup';cupsEl.appendChild(c);}
+
+/* ================= RENDER EXERCISES ================= */
+const exWrap = document.getElementById('exercises');
+let correctCount = 0;
+const answered = new Array(EX.length).fill(false);
+
+EX.forEach((ex,i)=>{
+  const card = document.createElement('div');
+  card.className='ex';
+  const opts = [...ex[3]].sort(()=>Math.random()-0.5);
+  card.innerHTML = `
+    <div><span class="num">${i+1}</span>
+      <span class="sentence">${ex[0]}<span class="gap" id="gap${i}">&nbsp;?&nbsp;</span>${ex[2]}</span>
+    </div>
+    <div class="options">
+      ${opts.map(o=>`<button class="opt" onclick="pick(${i},'${o.replace(/'/g,"\\'")}',this)">${o}</button>`).join('')}
+    </div>
+    <div class="feedback" id="fb${i}"></div>`;
+  exWrap.appendChild(card);
+});
+
+function pick(i, val, btn){
+  if(answered[i]) return;
+  const gap = document.getElementById('gap'+i);
+  const fb = document.getElementById('fb'+i);
+  gap.textContent = ' '+val+' ';
+  gap.classList.add('filled');
+  const btns = btn.parentElement.querySelectorAll('.opt');
+  if(val === EX[i][1]){
+    answered[i]=true; correctCount++;
+    gap.classList.add('correct');
+    btn.classList.add('picked-correct');
+    fb.textContent='✔ Верно! +1 звезда';
+    fb.className='feedback ok';
+    btns.forEach(b=>b.disabled=true);
+  }else{
+    gap.classList.add('wrong');
+    btn.classList.add('picked-wrong');
+    fb.textContent='✖ Пока нет. Попробуй другое слово!';
+    fb.className='feedback no';
+    setTimeout(()=>{gap.classList.remove('wrong');gap.innerHTML='&nbsp;?&nbsp;';gap.classList.remove('filled');btn.classList.remove('picked-wrong');},900);
+  }
+  updateCups();
+}
+
+function updateCups(){
+  const filled = Math.min(4, Math.floor(correctCount/7));
+  document.querySelectorAll('.cup').forEach((c,idx)=>c.classList.toggle('full', idx<filled || correctCount===EX.length && idx<4));
+  if(correctCount>=22){document.querySelectorAll('.cup').forEach(c=>c.classList.add('full'));}
+}
+
+/* ================= RESULT ================= */
+function showResult(){
+  const name = document.getElementById('studentName').value.trim();
+  if(!name){alert('Пожалуйста, впиши имя и фамилию 🙂');return;}
+  const box = document.getElementById('resultBox');
+  box.style.display='block';
+  document.getElementById('resHello').textContent = 'Работа выполнена: '+name+' ✨';
+  document.getElementById('resScore').textContent = correctCount+' / 25';
+  const starCount = Math.round(correctCount/25*5);
+  document.getElementById('resStars').textContent = '⭐'.repeat(starCount)+'☆'.repeat(5-starCount);
+  let grade, words2;
+  if(correctCount>=23){grade='Отлично! Оценка 5';words2='Грамматика much / many / few / a few / little / a little усвоена блестяще!';}
+  else if(correctCount>=18){grade='Хорошо! Оценка 4';words2='Отличный результат! Совсем чуть-чуть до пятёрки.';}
+  else if(correctCount>=13){grade='Удовл. Оценка 3';words2='Неплохо! Перечитай шпаргалку — и будет ещё лучше.';}
+  else{grade='Пока ниже 3';words2='Не расстраивайся! Пройди правила ещё раз и попробуй снова. У тебя получится!';}
+  document.getElementById('resGrade').textContent = grade;
+  document.getElementById('resWords').textContent = words2;
+  box.scrollIntoView({behavior:'smooth',block:'center'});
+}
+</script>
+</body>
+</html>
